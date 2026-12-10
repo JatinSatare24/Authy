@@ -2,8 +2,11 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { LoginForm } from "@/components/login-form";
 import AuthPanel from "@/components/auth-panel";
+import { auth } from "@/auth";
 
-export default function Home() {
+export default async function Home() {
+
+  const session = await auth()
   return (
     <div className="min-h-screen">
       <div className="mx-auto w-full max-w-7xl border">
@@ -13,7 +16,7 @@ export default function Home() {
             <p className="text-brand-secondary/70">This is a public page accessible to everyone!</p>
           </div>
         </div>
-        <AuthPanel />
+        <AuthPanel session={session} />
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ export function LoginForm() {
         const result = await signIn("credentials", {
             username: formData.get('username'),
             password: formData.get('password'),
-            redirect: false,
+            redirect: true,
             callbackUrl: '/'
         })
 
